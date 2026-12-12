@@ -1,13 +1,13 @@
 # Backends
 
 `mkNrfShell` requires `ncsVersion`. Each project pins one NCS release. The
-shell configuration has no `"latest"` alias or default. This repository tests
-NCS `v3.4.1` in its shells, hardware harness, and clean-room tests.
+shell configuration has no `"latest"` alias or default. This repository selects
+NCS `v3.4.3` in its shells, hardware harness, and clean-room tests.
 
 | Backend | Status | Toolchain provision | Supported releases |
 |---------|--------|---------------------|--------------------|
 | `nrfutil` | public factory default; amd64 preset | Nordic sdk-manager manages mutable SDK and toolchain under your home directory | releases sdk-manager advertises through `ncsVersion`, on `x86_64-linux` |
-| `west` | experimental; ARM64 preset | Nix provides the Zephyr SDK, host tools, and Python. A mutable west workspace and venv hold the NCS source | `v3.4.1` on `x86_64-linux` and `aarch64-linux` |
+| `west` | experimental; ARM64 preset | Nix provides the Zephyr SDK, host tools, and Python. A mutable west workspace and venv hold the NCS source | `v3.4.1` and `v3.4.3` on `x86_64-linux` and `aarch64-linux` |
 | `sdk-nrf` | not implemented | n/a | none; fails at Nix evaluation |
 
 Unknown `backend` values fail at Nix evaluation and list supported backends.
@@ -15,7 +15,7 @@ Unknown `backend` values fail at Nix evaluation and list supported backends.
 ### Native host boundaries
 
 Both Linux hosts publish native packages, apps, shells, checks, and library
-outputs. The native ARM64 nrfutil executable and pinned sdk-manager `1.16.1`
+outputs. The native ARM64 nrfutil executable and pinned sdk-manager `1.17.0`
 extension do **not** imply an ARM64 Nordic toolchain bundle: Nordic's ARM64 bundle
 index is empty. `mkNrfShell` with omitted or explicit `backend = "nrfutil"` on
 ARM64 fails during evaluation; standalone Nordic bootstrap fails before any
@@ -40,7 +40,7 @@ Python environment. Neither acquires or updates workspace sources. See
 Omit `backend` or pass `backend = "nrfutil"`; both behave identically. The
 backend uses Nordic's sdk-manager to install and manage the NCS SDK source and
 toolchain bundle under your home directory (for example
-`$HOME/ncs/v3.4.1`).
+`$HOME/ncs/v3.4.3`).
 
 ### Toolchain selection
 
@@ -78,7 +78,7 @@ Nordic toolchain bundle.
 
 ### Constraints
 
-- Active metadata selects NCS `v3.4.1` on `x86_64-linux` and `aarch64-linux`. Unknown release fails
+- West supports NCS `v3.4.1` and `v3.4.3` on `x86_64-linux` and `aarch64-linux`. Unknown release fails
   evaluation naming the supported west releases.
 - `toolchainBundleId` and non-default `nrfutilPackage` overrides are rejected
   (no nrfutil participates in this backend).
@@ -111,7 +111,7 @@ no prompts or overwrite option.
 ```sh
 nix run github:qarnet/nix-nrf-dev#init-project -- ./my-project
 nix run github:qarnet/nix-nrf-dev#init-project -- ./my-project \
-  --backend west --ncs-version v3.4.1
+  --backend west --ncs-version v3.4.3
 ```
 
 - `--backend` defaults to `nrfutil` on amd64 and `west` on ARM64. `--ncs-version` defaults to `latest`,
@@ -120,9 +120,8 @@ nix run github:qarnet/nix-nrf-dev#init-project -- ./my-project \
 - nrfutil `latest` asks packaged sdk-manager
   (`sdk-manager search --json --skip-overhead`) for the newest stable
   remotely installable NCS release. Failed or inconclusive lookup aborts
-  generation. It does not fall back to hard-coded version. This differs from
-  selected `v3.4.1`: latest means newest stable remotely installable release,
-  not hardware-tested release.
+  generation. The result can differ from the repository's `v3.4.3` pin.
+  Availability alone does not establish hardware support.
 - west `latest` selects newest release in local
   `nix/backends/west/versions.nix` metadata (numeric semantic maximum over
   strict stable keys). It never queries GitHub or Nordic's global latest, and
@@ -172,7 +171,7 @@ TLS/transport/request timeout, HTTP 5xx, and command timeout status 124.
 Malformed search data, no stable remotely installable release, wrong
 selection, generated-Nix drift, evaluation/shell failure, or any mutation
 fails workflow. Normal PR and CI checks stay deterministic, never contact
-Nordic, and test explicit `v3.4.1`.
+Nordic, and test explicit `v3.4.3`.
 
 ## Optional west Python tooling
 
@@ -182,7 +181,7 @@ bootstrap. Additional Nordic groups are opt-in:
 ```nix
 mkNrfShell {
   backend = "west";
-  ncsVersion = "v3.4.1";
+  ncsVersion = "v3.4.3";
   pythonRequirementGroups = [ "ncs-extra" "ncs-ci" ];
 }
 ```
@@ -208,11 +207,11 @@ entry or check installs packages. Caller-owned Python must be
 prepared explicitly; `--yes` never repairs it. Import probes do not establish
 every command's runtime readiness; use the separate registry/parser audit.
 
-The active NCS baseline is v3.4.1. Nordic's
+The active NCS baseline is v3.4.3. Nordic's
 [v3.4 LTS release notes](https://github.com/nrfconnect/sdk-nrf/blob/v3.4.1/doc/nrf/releases_and_maturity/releases/release-notes-3.4.1.rst)
-identify this as the last release branch supporting nRF52, including nRF52840;
-future v3.4 patch releases remain possible. Earlier v3.3.0 qualification is
-historical evidence, not acceptance of the new baseline.
+identify v3.4 as the last release branch supporting nRF52, including nRF52840.
+The [support matrix](support-matrix.md) records which firmware and command
+checks have run on v3.4.1. Those results do not qualify v3.4.3.
 
 ## Three west command states
 
@@ -271,7 +270,7 @@ CA bundle. TLS verification is never disabled; parent environment is unchanged.
 
 All-command qualification is opt-in with prepared SDK/Python. See
 [command-layer qualification](../tests/application-types/README.md#west-command-layer-qualification).
-Known NCS v3.4.1 issue: `suit-manifest` is registered but its implementation file
+Known NCS v3.4.3 issue: `suit-manifest` is registered but its implementation file
 is absent. Missing optional Python dependencies also block particular commands.
 These are explicit qualification failures, not skipped tests or proof that all
 NCS commands work.
@@ -288,7 +287,7 @@ No. nix-nrf-dev works with the nixpkgs revision pinned in its `flake.lock`.
 If your project already pins its own nixpkgs, adding `inputs.nixpkgs.follows`
 makes nix-nrf-dev reuse that revision and reduces duplicate nixpkgs inputs.
 It changes the Nixpkgs `nrfutil` core and optional-extension versions. Default
-sdk-manager stays at repository-pinned `1.16.1`:
+sdk-manager stays at repository-pinned `1.17.0`:
 
 ```nix
 {

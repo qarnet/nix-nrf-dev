@@ -9,9 +9,9 @@
 # v1.0.1/sha256.sum). Public qualification limits: docs/support-matrix.md.
 #
 # Active baseline supports both declared Linux hosts.
-{
-  "v3.4.1" = {
-    ncsVersion = "v3.4.1";
+let
+  release = ncsVersion: {
+    inherit ncsVersion;
     # West pinned into the version-local venv before workspace creation. After
     # requirement installation the workspace's own west requirement wins; the
     # readiness check never demands this exact version again.
@@ -94,7 +94,7 @@
     readinessImports = ["natsort"];
     # pip constraint lines applied (via `pip install -c`) to every venv pip
     # invocation. Grounds the loose NCS requirement files in NCS's own pinned
-    # resolution: v3.4.1 requirements-fixed.txt pins cbor2==5.9.0 for Python 3.12,
+    # resolution. Both releases pin cbor2==5.9.0 for Python 3.12,
     # while nrf/scripts/requirements-build.txt allows cbor2>=5.4.2.post1 and
     # current PyPI resolves 6.x, which breaks zcbor 0.8.1 (cbor2 6 removed
     # the CBORDecodeValueError alias zcbor imports). The exact 5.9.0 pin (not
@@ -102,4 +102,7 @@
     # an unverified 5.x release.
     pipConstraints = ["cbor2==5.9.0"];
   };
+in {
+  "v3.4.1" = release "v3.4.1";
+  "v3.4.3" = release "v3.4.3";
 }

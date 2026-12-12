@@ -4,7 +4,7 @@
   inputs = {
     # nixos-unstable: Nixpkgs packages nRF Util core (see
     # pkgs/by-name/nr/nrfutil); flake.lock pins the exact revision.
-    # nix/backends/nrfutil/package.nix pins sdk-manager 1.16.1 separately to
+    # nix/backends/nrfutil/package.nix pins sdk-manager 1.17.0 separately to
     # a versioned Nordic archive, so a consumer's follows input cannot silently
     # change the SDK/toolchain manager contract.
     # Consumers can replace this revision via
@@ -12,9 +12,10 @@
     # the Nixpkgs core and normal optional extension versions.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
-    # Contributor tooling only. Match the revision used by serial-mcp and
-    # karnetvr-infra; keep upstream's tested Nixpkgs rather than following ours.
-    backlog-md.url = "github:MrLesk/Backlog.md/3c7fde65e28a6e5e154f63126957649514eee370";
+    # Backlog.md 1.53.0 with the MCP SDK update. Version 1.54 removed
+    # task complete, which keeps finished work separate from dropped tasks.
+    # Keep the CLI's own Nixpkgs separate from consumer inputs.
+    backlog-md.url = "github:MrLesk/Backlog.md/90aff8a4468d889a3d19583c20754b092a165e4f";
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";

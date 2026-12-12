@@ -29,10 +29,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32.1.0
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: cachix/cachix-action@v17
+      - uses: cachix/cachix-action@v18.0.0
         with:
           name: qarnet
           authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
@@ -57,11 +57,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32.1.0
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: cachix/cachix-action@v17
+      - uses: cachix/cachix-action@v18.0.0
         with:
           name: qarnet
           authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
@@ -81,7 +81,7 @@ jobs:
       # `nix-nrf probes` subcommand, built as part of .#nix-nrf.
       # .#udev-rules is the OpenOCD udev-rule relocation package consumed by
       # the NixOS module and reported by `nix-nrf doctor`.
-      # .#west-zephyr-sdk-v3_4_1 is the west backend exact Zephyr SDK package
+      # .#west-zephyr-sdk-v3_4_3 is the west backend exact Zephyr SDK package
       # (packages.default aliases nix-nrf, so it is not built separately).
       - name: Build packages
         run: python3 -B scripts/ci.py packages --system '${{ matrix.system }}'
@@ -216,7 +216,7 @@ jobs:
       # against the current checkout (path:$repo, read-only; nothing is
       # written back to the repository), and that its dev shell provides the
       # expected tools without the removed nrf-probes. The exact
-      # `--ncs-version v3.4.1` keeps generation offline; the dev shell entry
+      # `--ncs-version v3.4.3` keeps generation offline; the dev shell entry
       # runs only the read-only bootstrap check, so this step never installs
       # mutable SDK sources or Nordic toolchain bundles. Immutable compiler SDK
       # assets are already covered by the normal Nix package build.
@@ -233,7 +233,7 @@ jobs:
           for backend in $backends; do
             dest="$tmp_root/$backend"
             nix run .#init-project -- "$dest" \
-              --backend "$backend" --ncs-version v3.4.1 --non-interactive
+              --backend "$backend" --ncs-version v3.4.3 --non-interactive
             nix flake check -L "path:$dest" --override-input nix-nrf-dev "path:$repo"
             nix develop "path:$dest" --override-input nix-nrf-dev "path:$repo" \
               --command sh -ceu 'command -v openocd; command -v nix-nrf; nix-nrf probes --help >/dev/null; nix-nrf bootstrap --help >/dev/null; ! command -v nrf-probes'

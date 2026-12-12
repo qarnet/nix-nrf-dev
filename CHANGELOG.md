@@ -17,6 +17,13 @@ All notable changes to the nix-nrf-dev project (and its `nix-nrf` CLI).
 
 ## [Unreleased]
 
+- Repository shells and west's offline `latest` selection now use NCS v3.4.3.
+  Existing v3.4.1 pins and the `west-zephyr-sdk-v3_4_1` package remain available.
+  Both releases use Zephyr SDK 1.0.1.
+- Update sdk-manager to 1.17.0 on both Linux hosts, refresh OpenOCD and the
+  Nix inputs, and update the CI actions. The J-Link download now works with
+  curl 8.23 while retaining the upstream checksum and license request.
+
 ## [0.2.0]
 
 ### Added

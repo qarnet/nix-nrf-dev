@@ -1,10 +1,12 @@
 # Qualified capabilities and known limitations
 
-This matrix describes the active NCS v3.4.1 baseline, not every tool registered
-by the SDK. Registration, parser loading, compile/link success, offline packaging,
-and physical device behavior are separate verification boundaries.
+The repository now selects NCS v3.4.3. The results below cover v3.4.1 only.
+Repeat the firmware and command checks before claiming v3.4.3 qualification.
 
-## Current evidence
+Registration, parser loading, firmware builds, offline packaging and device
+behavior each need separate checks.
+
+## NCS v3.4.1 evidence
 
 | Capability | amd64 nrfutil | amd64 west | ARM64 west | What is proved |
 | --- | --- | --- | --- | --- |
@@ -37,9 +39,9 @@ integration are not qualified.
 
 ## Missing suit-manifest: precise loss
 
-Stock v3.4.1 `nrf/scripts/west-commands.yml` declares `suit-manifest`, but
-`nrf/scripts/west_commands/suit_manifest.py` does not exist. Its help/import fails
-with `FileNotFoundError` through both backends. Four application layouts repeat
+In v3.4.1 and v3.4.3, `nrf/scripts/west-commands.yml` declares `suit-manifest`,
+but both releases lack `nrf/scripts/west_commands/suit_manifest.py`. On v3.4.1,
+loading its help failed with `FileNotFoundError` through both backends. Four application layouts repeat
 this one defect: eight amd64 failures across two backends, four ARM64 failures.
 No failure is silently skipped, and no SDK file is patched by this repository.
 
@@ -86,6 +88,7 @@ transport/update/recovery on a device.
 ## Upstream evidence
 
 - [v3.4.1 stale registration](https://github.com/nrfconnect/sdk-nrf/blob/v3.4.1/scripts/west-commands.yml#L27-L31)
+- [v3.4.3 stale registration](https://github.com/nrfconnect/sdk-nrf/blob/v3.4.3/scripts/west-commands.yml#L27-L31)
 - [Historical helper operations, v3.0.0](https://github.com/nrfconnect/sdk-nrf/blob/v3.0.0/scripts/west_commands/suit_manifest.py#L129-L264)
 - [Helper removal commit](https://github.com/nrfconnect/sdk-nrf/commit/dfbd28c5c6861f73cc8d1f2144dfe944288b17ac)
 - [Tagged SUIT to IronSide/MCUboot migration](https://github.com/nrfconnect/sdk-nrf/blob/v3.4.1/doc/nrf/releases_and_maturity/migration/migration_3.1_54h_suit_ironside.rst)

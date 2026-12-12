@@ -1,4 +1,4 @@
-# Manual clean-room test. It bootstraps NCS v3.4.1 and toolchain in isolated
+# Manual clean-room test. It bootstraps NCS v3.4.3 and toolchain in isolated
 # HOME, builds XIAO nRF54L15 sysbuild blinky, and writes telemetry to logs.
 #
 # Deliberately NOT part of normal PR CI: a cold multi-gigabyte SDK/toolchain
@@ -36,11 +36,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32.1.0
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: cachix/cachix-action@v17
+      - uses: cachix/cachix-action@v18.0.0
         with:
           name: qarnet
           authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
