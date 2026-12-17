@@ -25,8 +25,8 @@ All notable changes to the nix-nrf-dev project (and its `nix-nrf` CLI).
 - Repository shells and west's offline `latest` selection now use NCS v3.4.3.
   Existing v3.4.1 pins and the `west-zephyr-sdk-v3_4_1` package remain available.
   Both releases use Zephyr SDK 1.0.1.
-- Both Linux hosts use sdk-manager 1.17.0. Updated OpenOCD, Nix inputs,
-  Backlog.md and CI actions.
+- Both Linux hosts use sdk-manager 1.17.0. Updated Nix inputs, Backlog.md
+  and CI actions.
 - Firmware qualification in `docs/support-matrix.md` covers v3.4.1.
   The v3.4.3 presets still need separate firmware qualification.
 
