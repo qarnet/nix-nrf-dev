@@ -24,7 +24,7 @@ def main():
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--workspace-app", type=Path, required=True)
     parser.add_argument("--freestanding-app", type=Path, required=True)
-    parser.add_argument("--ncs-version", default="v3.4.1")
+    parser.add_argument("--ncs-version", default="v3.4.3")
     parser.add_argument("--python-environment", default="")
     parser.add_argument("--board", default="xiao_nrf54l15/nrf54l15/cpuapp")
     parser.add_argument("--output", type=Path, required=True)

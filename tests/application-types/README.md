@@ -33,7 +33,7 @@ python3 tests/application-types/run.py --approve-build \
 ```
 
 Repeat with `--backend west`, a different new output directory, and optionally
-`--python-environment /path/to/prepared/venv`. `--ncs-version` defaults to v3.4.1;
+`--python-environment /path/to/prepared/venv`. `--ncs-version` defaults to v3.4.3;
 `--board` defaults to `xiao_nrf54l15/nrf54l15/cpuapp`. The west backend retains its
 documented release limits.
 
@@ -83,15 +83,15 @@ the registry/parser availability verdict. By default it is not executed.
 ```bash
 env -u PYTHONPATH -u PYTHONHOME /path/to/prepared/venv/bin/python -B \
   tests/application-types/command_layers.py --approve-command-tests \
-  --workspace /home/me/ncs/v3.4.1 \
-  --workspace-app /home/me/ncs/v3.4.1/product/app \
+  --workspace /home/me/ncs/v3.4.3 \
+  --workspace-app /home/me/ncs/v3.4.3/product/app \
   --python-environment /path/to/prepared/venv \
   --output /tmp/opencode/command-layer-qualification
 ```
 
 Output must be new; progress and final `result.json` retain every outcome and raw
 logs. Interrupted runs are not accepted as complete. Existing Python remains
-caller-owned: failures never trigger dependency repair. Current stock v3.4.1
+caller-owned: failures never trigger dependency repair. Stock v3.4.3
 registers `suit-manifest` without its Python implementation; qualification reports
 that failure even with a complete environment. Record SDK exclusions explicitly
 when qualifying an imported fixture with fewer command-owning projects.
@@ -108,7 +108,7 @@ nRF5340 CPUAPP/CPUNET, and nRF54L15 CPUAPP/FLPR on every native-supported backen
 
 ```sh
 python3 -B tests/application-types/baseline.py --approve-builds \
-  --workspace /home/me/ncs/v3.4.1 \
+  --workspace /home/me/ncs/v3.4.3 \
   --python-environment /path/to/prepared/venv \
   --output /tmp/opencode/baseline-qualification
 ```
@@ -127,7 +127,7 @@ Nordic import allowlist, and discovers an extra module through the manifest alon
 `tests/firmware/workspace-import-fixture` uses plain `find_package(Zephyr)` and
 does not set `EXTRA_ZEPHYR_MODULES`.
 
-Prerequisites: a clean SDK-owned NCS v3.4.1 seed workspace at its manifest-pinned
+Prerequisites: a clean SDK-owned NCS v3.4.3 seed workspace at its manifest-pinned
 revisions, Git, Nix, installed Nordic tools on amd64, and an existing Python environment
 with west/PyYAML and the SDK build dependencies. Run the harness using that Python.
 Neither dependency installation nor source acquisition is part of this runner.
@@ -137,7 +137,7 @@ After reviewing paths and approving local fixture creation and builds:
 ```bash
 env -u PYTHONPATH -u PYTHONHOME /path/to/prepared/venv/bin/python -B \
   tests/application-types/imported_workspace.py --approve-local-setup-build \
-  --sdk-workspace /home/me/ncs/v3.4.1 \
+  --sdk-workspace /home/me/ncs/v3.4.3 \
   --python-environment /path/to/prepared/venv \
   --exclude-project matter --exclude-project cmock \
   --max-copy-gib 3 --reserve-gib 1 \
@@ -169,7 +169,7 @@ Safety and resource boundaries:
   qualification used 1.39 GiB of tracked bytes, about 1.9 GiB of allocated
   workspace space, and 113 MiB of builds; total run took about 147 seconds on
   the qualified host. These are measurements, not portable bounds.
-- Stock Nordic v3.4.1 module metadata derives its module name from directory
+- Stock Nordic v3.4.3 module metadata derives its module name from directory
   basename. Keep `sdk/nrf`, not `sdk/nordic`, for these unmodified sources.
   Manifest source resolution alone does not fix upstream module naming.
 

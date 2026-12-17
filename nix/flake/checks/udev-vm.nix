@@ -11,7 +11,7 @@
 # The check also proves synthetic rule semantics: two hand-constructed
 # umockdev USB fixtures are replayed with the pinned umockdev preload sandbox
 # (0.19.3, referenced by its exact store binary and deliberately not added to
-# systemPackages) against the pinned systemd (261.1)
+# systemPackages) against the pinned systemd (262.2)
 # `udevadm test --action=add --json=short` and the activated
 # `/etc/udev/rules.d/60-openocd.rules` tree. The CMSIS-DAP fixture must
 # receive the upstream rule's `GROUP="plugdev"`, `MODE="660"`, and
@@ -267,10 +267,9 @@ in {
           # every absence check is exit-guarded (`&&`) so a failed
           # systemctl cannot masquerade as an empty result. Loaded units
           # use the working `list-units --all --no-legend PATTERN` form;
-          # unit FILES are checked at the filesystem level because on the
-          # pinned systemd 261.1 `systemctl list-unit-files` with a pattern
-          # argument exits nonzero (observed), which the plain listing
-          # cannot be trusted around. NixOS materializes all units under
+          # Check unit files directly: a nonzero exit from a filtered
+          # `systemctl list-unit-files` does not prove absence.
+          # NixOS materializes all units under
           # /etc/systemd/system or /run/systemd/system, so the find covers
           # every unit source.
           machine.succeed("systemctl --version")

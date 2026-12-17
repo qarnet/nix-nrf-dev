@@ -7,7 +7,7 @@ layout. Choose **tools** with `backend`, then choose **SDK sources** with `sourc
 | Choice | Meaning |
 | --- | --- |
 | `backend = "nrfutil"` | Use Nordic's selected toolchain bundle, scoped to west and its children |
-| `backend = "west"` | Use the Nix-packaged compiler SDK and a prepared Python environment; experimental, active NCS v3.4.1 baseline |
+| `backend = "west"` | Use the Nix-packaged compiler SDK and a prepared Python environment; experimental, active NCS v3.4.3 baseline |
 | `source.mode = "managed"` | Let the backend manage its SDK workspace; current default |
 | `source.mode = "workspace"` | Use an existing workspace that you own; do not download or update its sources |
 
@@ -31,7 +31,7 @@ Existing configurations need no changes:
 ```nix
 nix-nrf-dev.lib.x86_64-linux.mkNrfShell {
   backend = "nrfutil";
-  ncsVersion = "v3.4.1";
+  ncsVersion = "v3.4.3";
   # source = { mode = "managed"; }; # optional; this is the default
 }
 ```
@@ -73,7 +73,7 @@ Use Nordic tools without requiring another sdk-manager SDK source installation:
 ```nix
 nix-nrf-dev.lib.x86_64-linux.mkNrfShell {
   backend = "nrfutil";
-  ncsVersion = "v3.4.1";
+  ncsVersion = "v3.4.3";
   source = {
     mode = "workspace";
     workspace = ".";
@@ -86,7 +86,7 @@ Use the same sources with Nix compiler tools:
 ```nix
 nix-nrf-dev.lib.x86_64-linux.mkNrfShell {
   backend = "west";
-  ncsVersion = "v3.4.1";
+  ncsVersion = "v3.4.3";
   source = {
     mode = "workspace";
     workspace = ".";
@@ -109,7 +109,7 @@ Nonstandard paths such as `vendor/rtos` are resolved from the manifest. Zephyr a
 Nordic source projects, including resolved symlink targets, must stay inside the
 selected workspace. Missing imports or source files fail without fetching them.
 Source-path resolution does not override upstream module naming. Stock NCS
-v3.4.1 Nordic module metadata derives its name from its directory basename;
+v3.4.3 Nordic module metadata derives its name from its directory basename;
 retain `nrf` (for example `sdk/nrf`) when relocating those unmodified sources.
 
 `ncsVersion` remains the explicit source/toolchain compatibility baseline.
@@ -131,14 +131,14 @@ repair a venv or run pip. The default location is `<workspace>/.venv`.
 resolve from the workspace root, not the application directory. This option is
 only valid with the west backend and workspace source mode.
 
-For a conventional NCS v3.4.1 workspace, enter its west-backend shell, confirm the
+For a conventional NCS v3.4.3 workspace, enter its west-backend shell, confirm the
 provided Python version, and then prepare dependencies explicitly:
 
 > These commands create a Python environment and download/install packages.
 > Review them before running. They do not initialize or update source repositories.
 
 ```bash
-python3 --version              # this backend provides Python 3.12 for NCS v3.4.1
+python3 --version              # this backend provides Python 3.12 for NCS v3.4.3
 env -u PYTHONHOME -u PYTHONPATH python3 -m venv .venv
 env -u PYTHONHOME -u PYTHONPATH .venv/bin/python -m pip install \
   -r zephyr/scripts/requirements.txt \
@@ -148,7 +148,7 @@ env -u PYTHONHOME -u PYTHONPATH .venv/bin/python -m pip install \
 nix-nrf bootstrap --check
 ```
 
-These are the managed backend's baseline requirement files; the two explicit pins match NCS v3.4.1's fixed
+These are the managed backend's baseline requirement files; the two explicit pins match NCS v3.4.3's fixed
 requirements. Use your SDK's own versions for another release. Clearing foreign
 Python variables applies only to pip's child process, not the surrounding shell.
 For the larger SDK-wide pinned environment, install
@@ -162,7 +162,7 @@ environment; every west build receives its selected toolchain.
 ## Build any application layout
 
 All examples below use the same selected SDK workspace. Choose a board supported
-by your sources; these examples use the repository's NCS v3.4.1 baseline.
+by your sources; these examples use the repository's NCS v3.4.3 baseline.
 
 ```bash
 # Zephyr repository application:
