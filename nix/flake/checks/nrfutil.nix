@@ -926,7 +926,7 @@
     pkgs.runCommand "nrfutil-sdk-manager-version"
     {
       inherit nrfutil;
-      expectedSdkManagerVersion = "1.16.1";
+      expectedSdkManagerVersion = "1.17.0";
     }
     ''
       set -eu
@@ -983,7 +983,7 @@
   # ── Real packaged nrfutil forced-offline gate ──────────────────────────
   # Runs the REAL packaged nrfutil (the same `nrfutil` the repository shells
   # carry) inside an isolated writable HOME and NRFUTIL_HOME with both
-  # verified sdk-manager 1.16.1 index-override variables pointed at
+  # verified sdk-manager 1.17.0 index-override variables pointed at
   # unreachable loopback URLs. With a fresh NRFUTIL_HOME there is no local
   # config to fall back on, so sdk-manager must fetch the SDK remote config
   # and fails with its own diagnostic naming the URL. This proves the public

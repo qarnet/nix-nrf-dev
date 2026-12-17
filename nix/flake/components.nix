@@ -24,7 +24,7 @@
     openocd = openocd-master-unwrapped;
   };
 
-  # Packaged nRF Util core plus repository-pinned sdk-manager 1.16.1. The core
+  # Packaged nRF Util core plus repository-pinned sdk-manager 1.17.0. The core
   # stays in Nixpkgs; the manager archive is versioned and content-pinned in
   # the nrfutil backend so consumer `nixpkgs.follows` cannot downgrade it.
   nrfutil = import ../backends/nrfutil/package.nix {inherit pkgs;};
@@ -54,10 +54,10 @@
   # the compiler package's responsibility.
   westBackendVersions = import ../backends/west/versions.nix;
   # Metadata key used by this repository's shells and checks.
-  westBackendNcsVersion = "v3.4.1";
+  westBackendNcsVersion = "v3.4.3";
   westBackendEntry = westBackendVersions.${westBackendNcsVersion};
   # Exact Zephyr SDK package output (also exposed as
-  # packages.west-zephyr-sdk-v3_4_1).
+  # packages.west-zephyr-sdk-v3_4_3).
   westZephyrSdkBuilder = import ../backends/west/zephyr-sdk.nix;
   westZephyrSdk = westZephyrSdkBuilder {
     inherit pkgs;

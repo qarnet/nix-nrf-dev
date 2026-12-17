@@ -4,8 +4,8 @@ pkgs.openocd.overrideAttrs (old: {
 
   src = pkgs.fetchgit {
     url = "https://git.code.sf.net/p/openocd/code";
-    rev = "da3920b0a52dc2d394afb222c688dac7e57acc1b";
-    hash = "sha256-ILHycdQeoMbtZvpCl7nqPgMEXYD4A1LlR1XEiopvD9A=";
+    rev = "0a3b11d7a7c0e398646fd26ae7b647be885adc01";
+    hash = "sha256-m3sRFpQGh8ekhsBi3flsMLk3/Ab6zdMtXjf9l9/RFyw=";
     fetchSubmodules = true;
   };
 

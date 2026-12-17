@@ -29,7 +29,7 @@ in {
   # the first SDK-extension `west` invocation; core commands remain SDK-independent.
   default = mkNrfShell {
     backend = platform.defaultBackend;
-    ncsVersion = "v3.4.1";
+    ncsVersion = "v3.4.3";
     name = "nix-nrf-dev";
     packages = pre-commit.enabledPackages ++ [backlog];
     extraShellHook = pre-commit.shellHook;
@@ -59,7 +59,7 @@ in {
   # internal cleanEnvFixture.
   clean-env-test = mkNrfShell {
     backend = platform.defaultBackend;
-    ncsVersion = "v3.4.1";
+    ncsVersion = "v3.4.3";
     name = "nix-nrf-dev-clean-env-test";
     withMultilib = false;
     inputsFrom = [cleanEnvFixture];

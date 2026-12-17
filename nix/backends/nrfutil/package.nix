@@ -1,22 +1,40 @@
 # Repository-owned nrfutil composition. Nixpkgs supplies the versioned core;
-# this module fixes sdk-manager at 1.16.1 because consumer Nixpkgs revisions
+# this module fixes sdk-manager at 1.17.0 because consumer Nixpkgs revisions
 # carry incompatible extension versions. The Nordic archive URL names its
 # version and fetchurl verifies its content before any binary is installed.
 {pkgs}: let
-  sdkManagerVersion = "1.16.1";
+  sdkManagerVersion = "1.17.0";
   assets = {
     x86_64-linux = {
       triplet = "x86_64-unknown-linux-gnu";
-      hash = "sha256-0v6X8UP4iKZ5Ij2cbgtR1zDrYLSl9KXa/JcKzSAg/jg=";
+      hash = "sha256-VpfvHy1Dg+DboCJL1rCYxjrc88TxS5UwTPvFF0eI4v0=";
     };
     aarch64-linux = {
       triplet = "aarch64-unknown-linux-gnu";
-      hash = "sha256-G3ABdtS6jPsvaDt2fedJ2OXhqtlsujBFNQUCOx+/ZLc=";
+      hash = "sha256-J7VGzQACQDLkrn3WxlEXo3ZtTyhLO94Ls5YaKViXYbY=";
     };
   };
   asset =
     assets.${pkgs.stdenv.hostPlatform.system}
       or (throw "nrfutil: no pinned sdk-manager asset for ${pkgs.stdenv.hostPlatform.system}");
+
+  # Nixpkgs#580434: curl 8.23 rejects fetchurl's resume flag on SEGGER's
+  # license POST. Keep the upstream URL, form and fixed hash for both hosts.
+  jlink = pkgs.segger-jlink-headless.override {
+    fetchurl = args:
+      if (args.curlOpts or "") != "--data accept_license_agreement=accepted"
+      then pkgs.fetchurl args
+      else
+        pkgs.runCommand (baseNameOf args.url) {
+          nativeBuildInputs = [pkgs.curl];
+          SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+          outputHash = args.hash;
+          outputHashMode = "flat";
+          inherit (args) url;
+        } ''
+          curl --fail --location --retry 3 ${args.curlOpts} "$url" --output "$out"
+        '';
+  };
 
   sdkManager = pkgs.stdenvNoCC.mkDerivation {
     pname = "nrfutil-sdk-manager";
@@ -30,7 +48,7 @@
     nativeBuildInputs = [pkgs.autoPatchelfHook];
     buildInputs = [
       pkgs.libusb1
-      pkgs.segger-jlink-headless
+      jlink
       pkgs.xz
       pkgs.zlib
       pkgs.gcc.cc.lib
@@ -70,7 +88,7 @@
   # binary would make dispatch depend on PATH order instead of this contract.
   mkNrfutil = requestedExtensions: let
     extensions = pkgs.lib.filter (extension: extension != "nrfutil-sdk-manager") requestedExtensions;
-    core = pkgs.nrfutil.withExtensions extensions;
+    core = (pkgs.nrfutil.withExtensions extensions).override {segger-jlink-headless = jlink;};
   in
     pkgs.symlinkJoin {
       pname = "nrfutil";
