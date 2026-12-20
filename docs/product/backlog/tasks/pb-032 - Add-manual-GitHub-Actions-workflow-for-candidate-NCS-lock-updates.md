@@ -4,7 +4,7 @@ title: Add manual GitHub Actions workflow for candidate NCS lock updates
 status: Backlog
 assignee: []
 created_date: '2026-10-06 03:57'
-updated_date: '2026-12-20 16:31'
+updated_date: '2026-12-20 16:40'
 labels:
   - 'area:ci'
   - 'area:toolchain'
@@ -44,5 +44,5 @@ Should initial workflow publish artifacts only or open a candidate PR? What boun
 <!-- AC:BEGIN -->
 - [ ] #1 Manual workflow accepts explicit upstream revision and records deterministic generated diff and provenance; malformed inputs, mapping/hash mismatch and qualification failure are visible failures.
 - [ ] #2 Both supported Linux entries and shared checks gate candidate qualification with no hidden omissions; credentials and permissions cannot expose privileged execution to untrusted fork code.
-- [ ] #3 Candidate output is reviewable and existing consumer locks remain unchanged until normal human acceptance. The workflow never releases automatically.
+- [ ] #3 The manual workflow produces only candidate artifacts or a candidate PR for review. Existing consumer locks remain unchanged until human acceptance. The workflow never changes the target branch, even after approval. It never releases automatically.
 <!-- AC:END -->
