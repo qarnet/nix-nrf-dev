@@ -1,33 +1,29 @@
 # Repository work
 
-Read `CONTRIBUTING.md` for executable gates and
-`docs/development/architecture.md` for source ownership.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for checks and
+[architecture](docs/development/architecture.md) for source ownership.
 
-For backlog creation, refinement, and implementation, read
-`docs/product/README.md` first. It owns lifecycle and vocabulary. Use the pinned
-CLI through `nix develop .#product -c backlog`; do not install it globally or
-allocate IDs manually. Status changes follow the product contract, not older
-skill defaults. Commits and PR creation still require user authorization.
+Before backlog work, read the [product contract](docs/product/README.md).
+Use the pinned `nix develop .#product -c backlog` for IDs and status. Establish
+readiness before implementation. Done requires acceptance evidence, passing
+gates, a Final Summary and CLI completion. Only humans decide to drop items.
+Commits and PRs are separate from Done and require user authorization.
 
-Keep Nordic's toolchain environment scoped to child processes. Contributor
-tools must not leak into consumer `mkNrfShell` packages. NCS version and the
-nix-nrf-dev release version are independent.
+Keep Nordic's toolchain environment in child processes and contributor tools
+out of consumer `mkNrfShell` packages.
 
 Public `mkNrfShell` keeps the nrfutil default and rejects it on ARM64; only
 repository and initializer presets choose west automatically. No fallback.
 
-NCS v3.4.1 has a west-version metadata discrepancy: `tools-versions-linux.yml`
-lists 1.4.0, while `requirements-fixed.txt` pins 1.5.0 and the observed Nordic
-bundle `8285d8ad56` contains 1.5.0. Keep declared tool versions, Python resolution,
-and observed binaries distinct; do not silently rewrite one to match another.
-History and evidence: `docs/product/research/nordic-release-metadata.md`.
+NCS and nix-nrf-dev versions are independent. Keep declared tool versions,
+Python resolution and observed binaries distinct. See the
+[west discrepancy in NCS v3.4.1](docs/product/research/nordic-release-metadata.md).
 
 `source.mode = "workspace"` selects existing SDK sources, not application type.
-Workspace strings anchor at shell entry; never replace them with Nix paths that
-copy SDK trees into the store. Existing-source readiness must not acquire/update
-repositories or implicitly repair Python environments.
+Resolve workspace strings at shell entry. Never use Nix paths that copy SDKs
+into the store. Existing-source readiness checks must not fetch or update
+repositories or repair Python environments.
 
-Do not run bootstrap downloads, flashing, recovery, or hardware control without
-explicit approval. Small verification firmware belongs in tests; production
-firmware belongs in consumer projects. Test real public behavior, not only
-generated command arguments.
+Get explicit approval before bootstrap downloads, flashing, recovery or hardware
+control. Keep small firmware fixtures in tests and production firmware in
+consumer projects. Test public behavior, not just generated command arguments.
