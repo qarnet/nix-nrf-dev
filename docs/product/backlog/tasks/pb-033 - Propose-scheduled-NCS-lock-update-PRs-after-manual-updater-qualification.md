@@ -4,6 +4,7 @@ title: Propose scheduled NCS lock-update PRs after manual updater qualification
 status: Backlog
 assignee: []
 created_date: '2026-10-06 03:57'
+updated_date: '2026-12-20 16:31'
 labels:
   - 'area:ci'
   - 'area:toolchain'
@@ -28,7 +29,7 @@ A bounded scheduled workflow detects eligible changes and proposes reviewable up
 
 ### Scope / Non-goals
 
-Later stage after manual updater qualification. Define eligible release/LTS policy, idempotent candidate branches/PRs, drift detection and failure reporting. Never auto-merge, auto-release, alter consumer locks outside reviewed PRs, run hardware operations or grant privileged execution to untrusted input.
+Later stage after manual updater qualification. Define eligible release/LTS policy, idempotent candidate branches/PRs, drift detection and failure reporting. Never auto-release, alter consumer locks outside reviewed PRs, run hardware operations or grant privileged execution to untrusted input.
 
 ### Technical context
 
@@ -43,5 +44,5 @@ Which releases should schedule consider, including nRF52 v3.4 LTS constraints? W
 <!-- AC:BEGIN -->
 - [ ] #1 Scheduled job uses explicit eligible-release policy and bounded network/resource limits; unchanged metadata produces no duplicate candidate PR or lock churn.
 - [ ] #2 Proposals retain source/hash provenance and qualification evidence; ambiguous mapping, missing artifacts or failed tests cannot be represented as a qualified update.
-- [ ] #3 Repeated executions and concurrent candidates behave safely, secrets/permissions remain scoped, and human merge remains mandatory with no automatic release.
+- [ ] #3 Repeated executions and concurrent candidates behave safely, and secrets and permissions remain scoped. Lock updates require human acceptance. The workflow never releases automatically.
 <!-- AC:END -->
