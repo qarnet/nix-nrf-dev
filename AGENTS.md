@@ -8,7 +8,6 @@ For backlog creation, refinement, and implementation, read
 CLI through `nix develop .#product -c backlog`; do not install it globally or
 allocate IDs manually. Status changes follow the product contract, not older
 skill defaults. Commits and PR creation still require user authorization.
-Never merge PRs.
 
 Keep Nordic's toolchain environment scoped to child processes. Contributor
 tools must not leak into consumer `mkNrfShell` packages. NCS version and the

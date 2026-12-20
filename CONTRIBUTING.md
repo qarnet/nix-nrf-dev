@@ -188,7 +188,7 @@ To prepare a new release:
    `python3 scripts/release.py check`, `python3 tests/unit/test_release.py`,
    `nix build -L .#checks.x86_64-linux.release-consistency`, and the normal
    `nix flake check`.
-4. Open the PR for review; a human performs the merge. Agents never merge PRs.
+4. Open the PR for review.
 
 Trusted release workflow creates tag and GitHub Release after successful push
 to `main`. `.github/workflows/ci.yml` calls reusable

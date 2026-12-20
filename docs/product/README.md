@@ -108,7 +108,7 @@ implementation, product changes, commits, PRs, or hardware operations.
 - **Done:** acceptance is demonstrated, relevant repository gates pass, Final
   Summary records verification, and the CLI sets Done and moves the item to
   completed. No commit, PR, merge, or release is required for this transition.
-  Git publication and releases remain separate actions. Agents never merge PRs.
+  Git publication and releases remain separate actions.
 
 Default work-in-progress limit is one item unless parallel work is explicitly
 intended. Reopen work through the CLI when needed; preserve history.
