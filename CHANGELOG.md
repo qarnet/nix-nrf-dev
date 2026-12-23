@@ -9,6 +9,7 @@ All notable changes to the nix-nrf-dev project (and its `nix-nrf` CLI).
 
 | Version | Date | Highlights |
 |---|---|---|
+| [0.2.1](#021) | 2026-12-17 | NCS v3.4.3 presets with v3.4.1 compatibility, sdk-manager 1.17.0, J-Link download fix and refreshed dependencies |
 | [0.2.0](#020) | 2026-10-08 | Native Linux ARM64 west development; NCS v3.4.1 baseline; SDK-independent west core and command diagnostics; explicit Python tooling groups |
 | [0.1.3](#013) | 2026-10-03 | Independent SDK workspace sources; experimental shared OpenOCD sessions and verification fixtures; pinned product backlog tooling |
 | [0.1.2](#012) | 2026-09-12 | Documentation refresh; fixed fresh-shell default `nrfutil` bootstrap with content-pinned sdk-manager `1.16.1` supply |
@@ -16,6 +17,23 @@ All notable changes to the nix-nrf-dev project (and its `nix-nrf` CLI).
 | [0.1.0](#010) | 2026-08-08 | First release: reusable x86_64-linux flake and public `mkNrfShell` (default nrfutil/sdk-manager backend, experimental west backend); `nix-nrf` CLI (`versions`, `probes`, `bootstrap`, `doctor`, `--version`); dynamic concrete-version `init-project` app; pinned OpenOCD, udev package, narrow NixOS module with explicit plugdev policy; NCS v3.3.0 tested baseline with nRF5340/nRF54L15 flash and probe verification; deterministic flake/unit/VM/metadata checks, scheduled latest-NCS validation, manual hardware/clean-room workflows, clean-room telemetry; release automation (consistency gate, trusted-main GitHub Release workflow) |
 
 ## [Unreleased]
+
+## [0.2.1]
+
+### Changed
+
+- Repository shells and west's offline `latest` selection now use NCS v3.4.3.
+  Existing v3.4.1 pins and the `west-zephyr-sdk-v3_4_1` package remain available.
+  Both releases use Zephyr SDK 1.0.1.
+- Both Linux hosts use sdk-manager 1.17.0. Updated Nix inputs, Backlog.md
+  and CI actions.
+- Firmware qualification in `docs/support-matrix.md` covers v3.4.1.
+  The v3.4.3 presets still need separate firmware qualification.
+
+### Fixed
+
+- The J-Link download works with curl 8.23 while retaining the upstream
+  checksum and license request.
 
 ## [0.2.0]
 

@@ -65,7 +65,8 @@
   pythonEnvironment ? null,
 }:
 assert builtins.hasAttr pkgs.stdenv.hostPlatform.system metadata.zephyrSdk.assets
-|| throw "west backend has no SDK assets for ${pkgs.stdenv.hostPlatform.system}"; let
+|| throw "west backend has no SDK assets for ${pkgs.stdenv.hostPlatform.system}";
+let
   # Escaped metadata values; assigned to shell variables outside double
   # quotes so the shell consumes the quoting and the variables hold raw
   # values that can safely be embedded in double-quoted paths/messages.

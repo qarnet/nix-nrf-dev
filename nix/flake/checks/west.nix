@@ -222,7 +222,7 @@
   # OUTSIDE double quotes and compose paths/messages from those
   # variables. Never interpolate an escapeShellArg output directly
   # inside double quotes (which would embed literal quote characters
-  # into the value, e.g. `$HOME/ncs/'v3.4.1'`).
+  # into the value, e.g. `$HOME/ncs/'v3.4.3'`).
   #
   # The gate instantiates the PUBLIC `mkNrfShell` with `backend =
   # "west"` (the same module the flake exports). The nasty instance
@@ -236,9 +236,9 @@
   # hook with a fake HOME and run the real scoped wrapper against a
   # fake-ready workspace, asserting every composed value contains no
   # quote artifact and the default workspace path stays
-  # `$HOME/ncs/v3.4.1`.
+  # `$HOME/ncs/v3.4.3`.
   westBackendQuotingCheck = let
-    nastyNcsVersion = "v3.4.1 with 'quote' and spaces";
+    nastyNcsVersion = "v3.4.3 with 'quote' and spaces";
     nastySdkVersion = "1.0.1'sdk";
     nastyPython = "3.12'py";
     nastyMetadata =
@@ -285,7 +285,7 @@
     };
     cleanShell = mkNrfShell {
       backend = "west";
-      ncsVersion = "v3.4.1";
+      ncsVersion = "v3.4.3";
       name = "west-quoting-clean";
       autoBootstrap = false;
     };
@@ -308,7 +308,7 @@
 
       # ── Shell hook with quote-containing metadata ───────────────────
       # Exact matches catch the defect directly: without the variable
-      # composition, `$_workspace` would be `$HOME/ncs/'v3.4.1 with
+      # composition, `$_workspace` would be `$HOME/ncs/'v3.4.3 with
       # 'quote' and spaces'` (literal escape quotes embedded) and fail
       # both the equality and the missing-value assertions below.
       printf '%s\n' "$shellHook" > hook.sh
@@ -328,7 +328,7 @@
       HOME="$PWD/home" bash -c '
       set -eu
       source "$1"
-      [ "$_workspace" = "$HOME/ncs/v3.4.1" ] || { echo "FAIL: default workspace mismatch: $_workspace" >&2; exit 1; }
+      [ "$_workspace" = "$HOME/ncs/v3.4.3" ] || { echo "FAIL: default workspace mismatch: $_workspace" >&2; exit 1; }
       echo "clean shell hook check OK: $_workspace" >&2
       ' bash clean-hook.sh
 
@@ -350,13 +350,13 @@
     '';
 
   # Public west shell boundary gate: instantiates `mkNrfShell { backend
-  # = "west"; ncsVersion = "v3.4.1"; }` (the public API) with caller
+  # = "west"; ncsVersion = "v3.4.3"; }` (the public API) with caller
   # name/packages/extraShellHook/withMultilib/inputsFrom and runs its
   # public `nix-nrf` and scoped `west` against a fake-ready workspace
   # plus fake venv executables. It runs no network, west update, pip, or workspace
   # downloads because fake boundaries absorb the bootstrap's mutating
   # steps). Proves: the shell hook is read-only and free of quote
-  # artifacts; `nix-nrf versions` reports v3.4.1 (text + parseable
+  # artifacts; `nix-nrf versions` reports both releases (text + parseable
   # JSON); `nix-nrf bootstrap --check --print-sdk-path` returns the
   # exact workspace; `nix-nrf doctor` checks the west bootstrap and
   # reports the ready SDK (fake sysfs/dev roots, no hardware); the
@@ -371,7 +371,7 @@
     };
     westShell = mkNrfShell {
       backend = "west";
-      ncsVersion = "v3.4.1";
+      ncsVersion = "v3.4.3";
       name = "west-boundary-check";
       packages = [pkgs.hello];
       extraShellHook = "export NIX_NRF_BOUNDARY_MARKER=set";
@@ -380,7 +380,7 @@
     };
     westNoAutoShell = mkNrfShell {
       backend = "west";
-      ncsVersion = "v3.4.1";
+      ncsVersion = "v3.4.3";
       name = "west-boundary-no-auto";
       autoBootstrap = false;
     };
@@ -417,7 +417,7 @@
     westDoctorModule = import ../../commands/doctor.nix {
       inherit pkgs;
       udevRules = nrfUdevRules;
-      ncsVersion = "v3.4.1";
+      ncsVersion = "v3.4.3";
       bootstrapCommand = "${westBootstrapModule}/libexec/nix-nrf/bootstrap";
       environmentLabel = "west workspace/Zephyr SDK";
     };
@@ -452,7 +452,7 @@
       # creates the ready workspace structure (manifest, requirement roots,
       # fake venv python/pip/west); log mode matches the boundary gate's
       # venv.log boundaries.
-      ws="$HOME/ncs/v3.4.1"
+      ws="$HOME/ncs/v3.4.3"
       python3 "$fixture" --workspace "$ws" --mode log
 
       # Shell hook: read-only, exact workspace, and caller options.
@@ -476,8 +476,8 @@
       hook_out="$(HOME="$HOME" bash -c '
       set -eu
       source "$1"
-      [ "$_workspace" = "$HOME/ncs/v3.4.1" ] || { echo "FAIL: workspace quote artifact: $_workspace" >&2; exit 1; }
-      [ "$ZEPHYR_BASE" = "$HOME/ncs/v3.4.1/zephyr" ] || { echo "FAIL: ZEPHYR_BASE not derived: $ZEPHYR_BASE" >&2; exit 1; }
+      [ "$_workspace" = "$HOME/ncs/v3.4.3" ] || { echo "FAIL: workspace quote artifact: $_workspace" >&2; exit 1; }
+      [ "$ZEPHYR_BASE" = "$HOME/ncs/v3.4.3/zephyr" ] || { echo "FAIL: ZEPHYR_BASE not derived: $ZEPHYR_BASE" >&2; exit 1; }
       [ "$NIX_NRF_BOUNDARY_MARKER" = "set" ] || { echo "FAIL: extraShellHook did not propagate" >&2; exit 1; }
       echo "shell hook boundary check OK" >&2
       ' bash hook.sh 2>&1)"
@@ -496,12 +496,12 @@
 
       # ── nix-nrf versions: text, JSON, help ──────────────────────────
       "$nixNrfPkg/bin/nix-nrf" versions > versions.txt
-      grep -qx "v3.4.1" versions.txt || { echo "FAIL: versions text missing v3.4.1" >&2; cat versions.txt >&2; exit 1; }
+      printf '%s\n' v3.4.1 v3.4.3 | diff -u - versions.txt
       "$nixNrfPkg/bin/nix-nrf" versions --json > versions.json
       python3 - <<'PYEOF'
       import json
       data = json.load(open("versions.json"))
-      assert data == ["v3.4.1"], data
+      assert data == ["v3.4.1", "v3.4.3"], data
       PYEOF
       "$nixNrfPkg/bin/nix-nrf" versions --help >/dev/null
 
@@ -513,7 +513,7 @@
 
       # ── nix-nrf bootstrap --check --print-sdk-path: exact workspace ─
       "$nixNrfPkg/bin/nix-nrf" bootstrap --check --quiet --print-sdk-path > sdk-path.txt
-      [ "$(cat sdk-path.txt)" = "$HOME/ncs/v3.4.1" ] || {
+      [ "$(cat sdk-path.txt)" = "$HOME/ncs/v3.4.3" ] || {
       echo "FAIL: unexpected SDK path: $(cat sdk-path.txt)" >&2
       exit 1
       }
@@ -530,7 +530,7 @@
       data = json.load(open("doctor.json"))
       sdk = data["sdk"]
       assert sdk["status"] == "pass", sdk
-      assert sdk["path"] == os.environ["HOME"] + "/ncs/v3.4.1", sdk
+      assert sdk["path"] == os.environ["HOME"] + "/ncs/v3.4.3", sdk
       assert sdk["message"].startswith("NCS"), sdk
       assert data["hardware"]["status"] == "fail", data["hardware"]
       PYEOF
@@ -539,7 +539,7 @@
       # No approval needed: a ready workspace must short-circuit the
       # bootstrap without approval or mutation (nrfutil parity).
       "$westPkg/bin/west" build --help > wrapper.out
-      grep -F "argv=build --help ZEPHYR_BASE=$HOME/ncs/v3.4.1/zephyr ZEPHYR_TOOLCHAIN_VARIANT=zephyr ZEPHYR_SDK_INSTALL_DIR=$expectedSdk PATH=" "$HOME/venv.log" >/dev/null || {
+      grep -F "argv=build --help ZEPHYR_BASE=$HOME/ncs/v3.4.3/zephyr ZEPHYR_TOOLCHAIN_VARIANT=zephyr ZEPHYR_SDK_INSTALL_DIR=$expectedSdk PATH=" "$HOME/venv.log" >/dev/null || {
       echo "FAIL: scoped west did not reach the venv west with the expected environment" >&2
       cat "$HOME/venv.log" >&2
       exit 1
@@ -555,7 +555,7 @@
       ;;
       esac
       case ":''${path_part}:" in
-      *":$HOME/ncs/v3.4.1/.venv/bin:"*) ;;
+      *":$HOME/ncs/v3.4.3/.venv/bin:"*) ;;
       *)
       echo "FAIL: version-local venv not on west PATH: $path_part" >&2
       exit 1

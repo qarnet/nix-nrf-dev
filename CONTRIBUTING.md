@@ -67,8 +67,8 @@ target run-state preservation.
 
 ## Before committing
 
-Formatting and lint hooks run automatically via `pre-commit` (wired through
-`git-hooks.nix`). To run them manually:
+The contributor shell uses `git-hooks.nix` to configure `prek` for formatting
+and lint checks. Run the same checks manually before committing.
 
 ```bash
 nix fmt                                 # format all files (alejandra for Nix, black for Python)
@@ -81,7 +81,7 @@ nix eval --raw .#devShells.x86_64-linux.product.drvPath >/dev/null  # materializ
 nix flake check --all-systems --no-build -L  # evaluate all checks without building (fast pass)
 nix flake check -L                      # build and run all checks (incl. doctor-tests
                                         # and the udev-rules byte-for-byte check)
-pre-commit run --all-files              # run hooks without committing
+prek run --all-files                    # run hooks without committing
 nix develop .#clean-env-test --command sh -ceu '
   case "${LD_LIBRARY_PATH:-}" in *ncs/toolchains*) exit 1;; esac
   case "${PYTHONPATH:-}" in *ncs/toolchains*) exit 1;; esac
@@ -116,15 +116,17 @@ python3 -B scripts/ci.py packages
 Normal CI never provisions mutable SDK sources or Python environments. Native
 firmware qualification is opt-in with prepared sources/Python; its portable
 procedure lives in `tests/application-types/README.md`. ARM64 KVM VM results do
-not prove software-emulated startup. The forced-TCG Pi qualification now passes
-the original assertions with the test-image-only systemd 261.1 stat-key repair;
-implementation and limits live in `nix/flake/checks/udev-{systemd,vm}.nix`.
+not prove software-emulated startup. When changing the guest inputs, repeat
+all eight `udev-vm` checks under ARM64 TCG. Record the guest architecture,
+systemd version and accelerator. The earlier Pi run used systemd 261.1;
+the current test image applies the rule-stat fix to 262.2.
+See `nix/flake/checks/udev-{systemd,vm}.nix` for the implementation and limits.
 Lasting host/backend policy is recorded in `docs/adr/0001-select-native-backends-explicitly.md`.
 
 ## Clean-room bootstrap test
 
 `tests/clean-room/run.sh` uses an empty, isolated home. It bootstraps NCS
-`v3.4.1` and selected toolchain with `nix-nrf bootstrap --yes`, re-enters
+`v3.4.3` and selected toolchain with `nix-nrf bootstrap --yes`, re-enters
 shell, derives `ZEPHYR_BASE`, and builds XIAO nRF54L15 sysbuild blinky with
 real `west build`. It never flashes hardware.
 
