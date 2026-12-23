@@ -114,8 +114,8 @@ body. CI invokes `.github/workflows/release.yml` only after trusted push to
   metadata, and NixOS module checks.
 - `tests/unit/` contains fake-boundary subprocess tests.
 - `tests/product/test_backlog.py` exercises the pinned Backlog.md CLI against
-  the repository configuration in a disposable Git repository. The product
-  check also validates real backlog items without changing them.
+  the legacy configuration in a disposable Git repository. This compatibility
+  check does not connect to OpenProject or validate current work packages.
 - `tests/fixtures/` contains fake sdk-manager and west-workspace helpers.
 - `tests/unit/test_source_workspace.py` exercises public shell hooks, real west,
   and CMake package discovery with synthetic source packages. The opt-in
