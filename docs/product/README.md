@@ -1,56 +1,41 @@
-# Product backlog
+# Product planning
 
-[Backlog.md](https://backlog.md) stores product work as Markdown. This document
-defines the repository contract; use the CLI's board and task list as item views.
+Use the private **nix-nrf-dev** project in OpenProject, either in the web UI
+or through the `planning` MCP connection. Check the project and user before
+writing. If access is missing, ask the maintainer. Do not initialize a local
+tracker or create a second ticket in another project.
 
-## Tooling and storage
+OpenProject assigns new work package numbers. Search within this project
+for a legacy ID such as `PB-001` before creating work. Keep that ID in
+the subject. Do not allocate new `PB` IDs. Use the work package number
+for new items. Qualify cross-project references with the repository name.
 
-The CLI is pinned through `backlog-md` in `flake.nix` and `flake.lock`. It is
-available in the default contributor shell and an SDK-free product shell:
+The [last file-based backlog](https://github.com/qarnet/nix-nrf-dev/tree/7928eacc4f6b9878f8822017f8b1bb9eb7d094b6/docs/product/backlog)
+is historical. Original Markdown is attached to migrated work packages,
+including the source revision in the filename. Keep these records and
+the Git history intact. Links to old task files are evidence, not current
+status. Do not restore them when merging an older branch.
 
-```bash
-nix develop .#product -c backlog --version
-nix develop .#product -c backlog board
-nix develop .#product -c backlog task list -s Ready --plain
-nix develop .#product -c backlog doctor
-nix develop .#product -c backlog browser
-```
+## Status and priority
 
-Do not install it globally. Product work does not require Nordic bootstrap,
-probe access, or firmware installation. The browser is a local tool; do not
-expose it to a network. Automatic browser opening, commits, and remote operations
-are disabled. If port 6420 is occupied by another repository, select another
-port through the CLI's documented options.
+| Product state | OpenProject Task status |
+|---|---|
+| Backlog | New |
+| Ready | New with `[Ready]` in the subject |
+| In Progress | In progress |
+| Review | In progress with `[Review]` in the subject |
+| Blocked | On hold |
+| Done | Closed |
+| Dropped by the owner | Rejected |
 
-Before a read-only `nix flake check --no-build` on a cold store, run:
-
-```bash
-nix eval --raw .#devShells.x86_64-linux.product.drvPath >/dev/null
-```
-
-Pinned bun2nix imports a checked-in `deps.nix` through a nested source path.
-Nix's read-only evaluation can compute that path without copying it into the
-store, then fail with `path '...-cache-entry-creator' is not valid`. Writable
-SDK-free evaluation materializes those source paths; it does not build the CLI,
-install an SDK/toolchain, or change dependency pins. CI runs this before its
-read-only all-systems gate. A warm local store can mask the issue.
-
-`backlog.config.yml` selects `docs/product/backlog`:
-
-```text
-tasks/          active items, including items awaiting Review
-completed/      verified Done items, retained as history
-archive/tasks/  dropped items, retained as history
-```
-
-Drafts are not part of this workflow. The CLI owns IDs, status transitions,
-filenames, and moves. Use `backlog task create`, `edit`, `complete`, and `archive`;
-do not allocate IDs or move task files by hand. Never reuse or renumber IDs.
-Description, plan, notes, and evidence may be edited as Markdown.
+Change status and the subject marker together. Remove obsolete markers.
+New alone does not mean Ready. Record blockers, dependencies, acceptance
+criteria and evidence on the work package. Preserve the original attachments
+when editing the current description. Use Immediate for P0, High for P1,
+Normal for P2 and Low for P3.
 
 ## Vocabulary
 
-- IDs: `PB-001`, `PB-002`, and so on, allocated by the CLI.
 - Statuses: `Backlog`, `Ready`, `In Progress`, `Blocked`, `Review`, `Done`.
 - Priorities: `P0` urgent or actively blocking; `P1` near-term work; `P2` useful
   planned work and the default; `P3` speculative or deliberately deferred.
@@ -63,7 +48,7 @@ Description, plan, notes, and evidence may be edited as Markdown.
 
 Types distinguish new capabilities, incorrect behavior, investigations,
 behavior-preserving restructuring, maintenance, and documentation deliverables.
-Use native `dependencies` only for true sequencing. Link related independent
+Use predecessor relations only for true sequencing. Link related independent
 work in the Description. Qualify cross-repository IDs with their repository.
 
 ## Item structure
@@ -90,7 +75,7 @@ research note alone does not make an item Ready.
 
 Normal progression is Backlog to Ready to In Progress to Review or Done.
 In Progress can move to Blocked and back. Dropped is not a status: the human
-decides to drop an item, its Final Summary records why, and the CLI archives it.
+decides to drop an item, its Final Summary records why, and the work package is marked Rejected.
 
 Agents may manage status as part of requested work, including refinement to
 Ready and verified completion. That permission does not authorize unrequested
@@ -106,12 +91,11 @@ implementation, product changes, commits, PRs, or hardware operations.
   repository gates pass, required docs are updated, and direction or review
   remains pending. Do not mark failed or unperformed acceptance as passed.
 - **Done:** acceptance is demonstrated, relevant repository gates pass, Final
-  Summary records verification, and the CLI sets Done and moves the item to
-  completed. No commit, PR, merge, or release is required for this transition.
+  Summary records verification, and the work package is Closed. No commit, PR, merge, or release is required for this transition.
   Git publication and releases remain separate actions.
 
 Default work-in-progress limit is one item unless parallel work is explicitly
-intended. Reopen work through the CLI when needed; preserve history.
+intended. Reopen in OpenProject when needed. Preserve history.
 
 Relevant gates come from [CONTRIBUTING.md](../../CONTRIBUTING.md). Use real
 encoded traffic for protocol behavior, subprocess boundaries for command
@@ -149,7 +133,7 @@ Execution owns plans, notes, summaries, checkbox state, and evidence. Status
 is agent-manageable under the definitions above. Size, area, and dependencies
 may be corrected from repository evidence, with the reason recorded.
 
-## Adoption and research migration
+## Historical tooling and research
 
 Setup compared local repositories on 2026-09-25 after fetching both named
 references. `serial-mcp` remote main at `a76f02fe` supplied the pinned Nix CLI,
@@ -167,6 +151,12 @@ only to contributor shells, not `mkNrfShell` consumer packages.
 
 Initial RTT/debug research became PB-001 through PB-022 after inspecting
 le-audio-receiver. [Source-backed findings](research/debug-tooling.md) retain
-debug/FLPR constraints without duplicating scope or status. Use the CLI for
+debug/FLPR constraints without duplicating scope or status. Use OpenProject for
 current priorities, dependencies and acceptance. Unadopted implementation plans
 are not architectural decisions.
+
+The SDK-free `backlog` check still exercises the historical CLI and
+configuration with disposable data. Before a cold `nix flake check --no-build`,
+run `nix eval --raw .#devShells.x86_64-linux.product.drvPath >/dev/null` to
+materialize bun2nix's nested source paths. This check is not a work package
+sync and needs no OpenProject credentials.

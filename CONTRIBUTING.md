@@ -33,15 +33,10 @@ OpenCode after changing configuration.
 
 ## Product work
 
-[Product backlog contract](docs/product/README.md) defines Backlog.md statuses,
-priorities, readiness, and evidence requirements. Use the pinned CLI rather
-than a global install. The SDK-free shell supports planning without bootstrap:
-
-```bash
-nix develop .#product -c backlog task list --plain
-nix develop .#product -c backlog doctor
-nix build .#checks.x86_64-linux.backlog
-```
+The [product contract](docs/product/README.md) defines statuses, priorities,
+readiness and evidence requirements. Use the `nix-nrf-dev` project in
+OpenProject. The SDK-free Backlog.md compatibility check uses disposable
+data, not the current tracker.
 
 Session changes have hardware-free process/Tcl and fixture-protocol gates:
 

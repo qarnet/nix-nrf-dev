@@ -4,9 +4,9 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for checks and
 [architecture](docs/development/architecture.md) for source ownership.
 
 Before backlog work, read the [product contract](docs/product/README.md).
-Use the pinned `nix develop .#product -c backlog` for IDs and status. Establish
+Use the private OpenProject project `nix-nrf-dev` for IDs and status. Establish
 readiness before implementation. Done requires acceptance evidence, passing
-gates, a Final Summary and CLI completion. Only humans decide to drop items.
+gates, a Final Summary and closure in OpenProject. Only humans decide to drop items.
 Commits and PRs are separate from Done and require user authorization.
 
 Keep Nordic's toolchain environment in child processes and contributor tools
