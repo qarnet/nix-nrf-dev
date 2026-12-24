@@ -135,8 +135,6 @@ access. See [docs/hardware.md](docs/hardware.md).
   validation limits.
 - [CONTRIBUTING.md](CONTRIBUTING.md) explains repository work.
 - [docs/adr/README.md](docs/adr/README.md) records lasting architecture decisions.
-- [docs/product/README.md](docs/product/README.md) defines the OpenProject workflow
-  and how to find historical product records.
 
 ## License
 

@@ -19,7 +19,7 @@ amd64 bundle. It does not make that environment equivalent to every Nordic tool.
 - Fall back from nrfutil to west: silently changes compiler, Python, provisioning
   and supported workflows for the same consumer configuration.
 - Run an amd64 container/emulator: adds runtime and filesystem requirements and
-  does not establish native ARM64 support. Optional Docker work remains PB-025.
+  does not establish native ARM64 support.
 
 ## Decision
 
@@ -50,4 +50,3 @@ and presets in `nix/platforms.nix`; keep release-specific assets backend-owned.
 - [Linux ARM64 toolchain index](https://files.nordicsemi.com/artifactory/NCS/external/bundles/v3/index-linux-aarch64.json)
 - [Captured publisher metadata](../research/nordic-artifacts/README.md)
 - [Backend caller contract](../backends.md#native-host-boundaries)
-- PB-026 and [issue #11](https://github.com/qarnet/nix-nrf-dev/issues/11)

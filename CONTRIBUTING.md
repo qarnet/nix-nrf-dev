@@ -35,8 +35,8 @@ OpenCode after changing configuration.
 
 The [product contract](docs/product/README.md) defines statuses, priorities,
 readiness and evidence requirements. Use the `nix-nrf-dev` project in
-OpenProject. The SDK-free Backlog.md compatibility check uses disposable
-data, not the current tracker.
+OpenProject. Keep plans and investigation notes there. Update guides for
+changes users or maintainers need to know about, and ADRs for major decisions.
 
 Session changes have hardware-free process/Tcl and fixture-protocol gates:
 

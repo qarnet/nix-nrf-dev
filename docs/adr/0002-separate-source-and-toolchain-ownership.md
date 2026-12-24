@@ -53,4 +53,3 @@ use the selected workspace and backend environment.
 - [Source caller contract](../application-types.md)
 - [Source implementation ownership](../development/architecture.md#backend-boundaries)
 - [Qualification procedure](../../tests/application-types/README.md)
-- Completed PB-023 and PB-024

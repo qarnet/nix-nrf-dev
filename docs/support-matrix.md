@@ -19,8 +19,7 @@ and physical device behavior are separate verification boundaries.
 | Nordic-managed ARM64 firmware bundle | not applicable | not applicable | unavailable | Public Nordic Linux ARM64 bundle index empty; use experimental west explicitly |
 | x86 `native_sim` multilib on ARM64 | not applicable | not applicable | unavailable | Architecture-specific `-m32` workflow; explicit `withMultilib = true` rejected |
 
-PB-001 and PB-026 retain source revisions and acceptance evidence. Repeatable
-[qualification procedures](../tests/application-types/README.md) use prepared
+The [qualification procedures](../tests/application-types/README.md) use prepared
 sources/Python and keep registry, parser and firmware results separate. They do
 not establish arbitrary boards, manifests or optional SDK features.
 

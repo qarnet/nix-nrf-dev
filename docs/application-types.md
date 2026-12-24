@@ -22,7 +22,7 @@ Host regression tests cover source routing with real west and CMake. Opt-in
 source/compiler/module selection, including imported workspaces and linked
 manifest-owned modules. See [support limits](support-matrix.md) for the active
 baseline. Build success does not qualify arbitrary imports, SDK features or
-hardware execution. Completed PB-023/PB-024 retain earlier acceptance history.
+hardware execution.
 
 ## Keep the current managed workflow
 

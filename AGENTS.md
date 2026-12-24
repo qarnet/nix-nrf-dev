@@ -8,6 +8,8 @@ Use the private OpenProject project `nix-nrf-dev` for IDs and status. Establish
 readiness before implementation. Done requires acceptance evidence, passing
 gates, a Final Summary and closure in OpenProject. Only humans decide to drop items.
 Commits and PRs are separate from Done and require user authorization.
+Keep planning, research and progress in OpenProject. Update affected guides
+for lasting changes and ADRs for major decisions. Do not link docs to tickets.
 
 Keep Nordic's toolchain environment in child processes and contributor tools
 out of consumer `mkNrfShell` packages.

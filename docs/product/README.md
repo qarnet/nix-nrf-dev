@@ -6,15 +6,14 @@ writing. If access is missing, ask the maintainer. Do not initialize a local
 tracker or create a second ticket in another project.
 
 OpenProject assigns new work package numbers. Search within this project
-for a legacy ID such as `PB-001` before creating work. Keep that ID in
+for the legacy ID before creating work. Keep that ID in
 the subject. Do not allocate new `PB` IDs. Use the work package number
 for new items. Qualify cross-project references with the repository name.
 
-The [last file-based backlog](https://github.com/qarnet/nix-nrf-dev/tree/7928eacc4f6b9878f8822017f8b1bb9eb7d094b6/docs/product/backlog)
-is historical. Original Markdown is attached to migrated work packages,
-including the source revision in the filename. Keep these records and
-the Git history intact. Links to old task files are evidence, not current
-status. Do not restore them when merging an older branch.
+Keep planning, research and progress in OpenProject. Preserve original
+attachments and Git history. Do not restore ticket files from older branches.
+When behavior changes, update the affected guide. Record major decisions
+in ADRs. Documentation must stand on its own without links to tickets.
 
 ## Status and priority
 
@@ -117,8 +116,8 @@ Documentation has separate roles:
 - User guides in `docs/` describe current public behavior and limits.
 - `docs/development/architecture.md` maps maintained source ownership.
 - `docs/adr/` records accepted architectural choices and their consequences.
-- Product items retain plans, execution history and acceptance evidence;
-  `docs/product/research/` keeps concise source-backed findings needed by them.
+- OpenProject retains plans, investigations, execution history and acceptance
+  evidence. Extract only lasting constraints into the relevant technical guide.
 
 Do not commit session checkpoints, implementation handoffs or progress diaries
 as contributor guides. Temporary evidence paths may identify a historical local
@@ -133,27 +132,11 @@ Execution owns plans, notes, summaries, checkbox state, and evidence. Status
 is agent-manageable under the definitions above. Size, area, and dependencies
 may be corrected from repository evidence, with the reason recorded.
 
-## Historical tooling and research
+## Contributor tooling
 
-Setup compared local repositories on 2026-09-25 after fetching both named
-references. `serial-mcp` remote main at `a76f02fe` supplied the pinned Nix CLI,
-storage layout, vocabulary, and section ownership conventions. Its dirty local
-main was eight commits behind and was not fast-forwarded over ongoing work.
-`karnetvr-infra` local main at `9b2d95d` was eleven commits ahead of remote with
-no incoming commits. Its **uncommitted** product contract supplied the newer
-evidence-gated lifecycle, separating Done from commits and PRs. Neither
-reference worktree was changed.
-
-Both use Backlog.md revision `3c7fde65e28a6e5e154f63126957649514eee370`.
-Keep upstream's Nixpkgs pin: serial-mcp documents an install-check incompatibility
-when replacing it with a newer consumer Nixpkgs. This repository adds the tool
-only to contributor shells, not `mkNrfShell` consumer packages.
-
-Initial RTT/debug research became PB-001 through PB-022 after inspecting
-le-audio-receiver. [Source-backed findings](research/debug-tooling.md) retain
-debug/FLPR constraints without duplicating scope or status. Use OpenProject for
-current priorities, dependencies and acceptance. Unadopted implementation plans
-are not architectural decisions.
+The legacy CLI is a contributor dependency, not a consumer `mkNrfShell`
+package. Keep its upstream Nixpkgs pin: substituting a newer consumer
+Nixpkgs can break the installation check.
 
 The SDK-free `backlog` check still exercises the historical CLI and
 configuration with disposable data. Before a cold `nix flake check --no-build`,
