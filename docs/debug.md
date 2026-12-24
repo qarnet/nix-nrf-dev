@@ -55,8 +55,8 @@ adapter speed, start time, and manifest path. IDs identify host sessions, not
 target boots. Clients use these endpoints rather than opening a second probe
 process. Tcl clients can compare `set nix_nrf_session_id` with metadata `id`
 before target access to reject a stale file or reused port. The current fixture
-harness demonstrates RTT over that same server;
-the general-purpose capture command remains PB-006 work.
+harness demonstrates RTT over that same server. It does not provide a
+general-purpose capture command.
 
 All endpoints bind `127.0.0.1`. They are unauthenticated target-control interfaces,
 not safe remote services. Local users able to connect can control the target.
@@ -124,7 +124,7 @@ It is deliberately outside `session start` and is not a capture fallback.
 Reliable remote power cycling requires verified per-port switching. Target
 reset can instead use reset-capable probe firmware or a separate controlled
 reset line. A board reset circuit does not prove its probe firmware exposes it.
-PB-002/PB-004 retain the physical-access blocker; probe-firmware diagnosis
-belongs to the separate `xiao-samd11-debug-probe` project. Do not cycle an entire USB controller/hub,
+Probe firmware diagnosis belongs to the separate `xiao-samd11-debug-probe`
+project. Do not cycle an entire USB controller or hub,
 assume a stale bus/device number still identifies the board, or run mass erase
 because a logical reset failed.

@@ -2,8 +2,7 @@
 
 Maintainer reference for source ownership and construction. User-facing backend
 behavior lives in [backends.md](../backends.md). Lasting design rationale lives
-in [architecture decision records](../adr/README.md); execution history and
-acceptance evidence belong in [the product backlog](../product/README.md).
+in [architecture decision records](../adr/README.md).
 
 ## Public outputs
 
