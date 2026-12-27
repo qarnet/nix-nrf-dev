@@ -30,7 +30,7 @@ for shorter setup steps.
 | multilib GCC | for Zephyr `native_sim` (`-m32`) host builds on x86_64-linux | shell `PATH` |
 | udev rules package | upstream OpenOCD `60-openocd.rules` | Nix store; activating it is host policy. See [hardware.md](hardware.md) |
 
-On ARM64, use experimental `west` with NCS `v3.4.1`: Nix provides the native
+On ARM64, use experimental `west` with NCS `v3.4.3`: Nix provides the native
 Zephyr SDK `1.0.1`, host tools, and Python `3.12`; managed sources and `.venv`
 remain under `$HOME/ncs/<version>`. ARM64 has no Nordic-managed toolchain bundle,
 even though native nrfutil/sdk-manager packages exist. Multilib is disabled by
@@ -72,7 +72,7 @@ nix-nrf doctor      # verify environment and probe access
   sdk-manager for the newest stable remotely installable release; for the
   `west` backend it selects the newest release in the local west
   metadata. Either way the release is written into the generated flake.
-- `--ncs-version v3.4.1` generates offline without a remote query.
+- `--ncs-version v3.4.3` generates offline without a remote query.
 - `--backend nrfutil` (amd64 default) or `--backend west`
   (experimental, ARM64 default). West-generated projects expose both hosts;
   nrfutil projects expose amd64 only. See [backends.md](backends.md).
@@ -133,7 +133,7 @@ Add nix-nrf-dev to a project that already exists.
        devShells.x86_64-linux.default =
          nix-nrf-dev.lib.x86_64-linux.mkNrfShell {
            backend = "nrfutil";   # default; "west" is experimental
-           ncsVersion = "v3.4.1"; # required, exact release, never "latest"
+           ncsVersion = "v3.4.3"; # required, exact release, never "latest"
          };
      };
    }

@@ -47,7 +47,8 @@ assert builtins.all (
     )
     args
 )
-wrapperArgs; let
+wrapperArgs;
+let
   # Flatten in declared order and shell-escape every argument; the escaped
   # line is interpolated as literal script text, so wrapProgram re-parses the
   # quoting exactly as the previous per-module builders did.

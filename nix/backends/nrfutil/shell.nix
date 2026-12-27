@@ -200,7 +200,7 @@
           then "lazy bootstrap on first west"
           else "manual bootstrap (autoBootstrap = false)"
         })"
-        ${pkgs.lib.optionalString (pkgs.stdenv.isLinux && sourceConfig.command == null) ''
+        ${pkgs.lib.optionalString (pkgs.stdenv.hostPlatform.isLinux && sourceConfig.command == null) ''
           # ── ZEPHYR_BASE derivation ─────────────────────────────────────
           # The toolchain env itself stays scoped inside the west wrapper;
           # only ZEPHYR_BASE is exported here (needed by helper scripts and
@@ -223,7 +223,7 @@
             export PATH="$PWD/scripts/bin:$PATH"
           fi
         ''}
-        ${pkgs.lib.optionalString pkgs.stdenv.isLinux ''
+        ${pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
           if [ -n "''${ZEPHYR_BASE:-}" ]; then
             echo "ZEPHYR_BASE: $ZEPHYR_BASE"
           fi

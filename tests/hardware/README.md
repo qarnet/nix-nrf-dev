@@ -25,10 +25,11 @@ Follow [GitHub runner guide](https://docs.github.com/en/actions/hosting-your-own
 ## Runner prerequisites
 
 - Install Nix.
-- Install NCS `v3.4.1` with nrfutil sdk-manager:
+- Prepare both the NCS `v3.4.3` sources and toolchain. Check readiness
+  inside the repository shell before starting the workflow:
 
   ```sh
-  nrfutil sdk-manager toolchain install --ncs-version v3.4.1
+  nix-nrf bootstrap --check
   ```
 
 - Give runner user USB access through `dialout`, `plugdev`, or distribution

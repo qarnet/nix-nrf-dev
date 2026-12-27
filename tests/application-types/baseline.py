@@ -51,7 +51,7 @@ def main():
         env.pop(key, None)
     expression = """(builtins.getFlake (builtins.getEnv "SOURCE_MATRIX_REPO")).lib.${builtins.currentSystem}.mkNrfShell {
       backend = builtins.getEnv "SOURCE_MATRIX_BACKEND";
-      ncsVersion = "v3.4.1";
+      ncsVersion = "v3.4.3";
       autoBootstrap = false;
       source = { mode = "workspace"; workspace = builtins.getEnv "SOURCE_MATRIX_WORKSPACE"; };
       pythonEnvironment = if builtins.getEnv "SOURCE_MATRIX_BACKEND" == "west" then builtins.getEnv "SOURCE_MATRIX_PYTHON" else null;
@@ -61,7 +61,7 @@ def main():
     report = {
         "outcome": "failed",
         "host": host["system"],
-        "ncs_version": "v3.4.1",
+        "ncs_version": "v3.4.3",
         "cases": [],
         "errors": [],
     }

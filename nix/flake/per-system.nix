@@ -150,6 +150,7 @@ in {
   apps.init-project = {
     type = "app";
     program = "${initProject}/bin/nix-nrf-init-project";
+    meta.description = "Create a Nix project pinned to a concrete NCS release";
   };
 
   packages = {
@@ -163,9 +164,9 @@ in {
     # Host configuration consumes udev-rules (via nixosModules.udevRules or
     # direct services.udev.packages); keep it separate from nix-nrf.
     udev-rules = nrfUdevRules;
-    # West backend SDK package: exact Zephyr SDK from official release
-    # assets (packaged output backing `backend = "west"` shells).
+    # Both NCS releases use the same Zephyr SDK 1.0.1 archives.
     west-zephyr-sdk-v3_4_1 = westZephyrSdk;
+    west-zephyr-sdk-v3_4_3 = westZephyrSdk;
   };
 
   lib = {

@@ -43,6 +43,7 @@ class HostPlatformTests(unittest.TestCase):
         result = self.init("west", "--backend", "west", "--ncs-version", "v3.4.1")
         self.assertEqual(result.returncode, 0, result.stderr)
         generated = (self.root / "west/flake.nix").read_text()
+        self.assertIn('ncsVersion = "v3.4.1";', generated)
         self.assertIn('"aarch64-linux"', generated)
         self.assertIn('"x86_64-linux"', generated)
         self.assertFalse((self.root / "queries.log").exists())
@@ -50,6 +51,13 @@ class HostPlatformTests(unittest.TestCase):
             sorted(p.name for p in (self.root / "west").iterdir()),
             [".envrc", "flake.nix"],
         )
+
+    def test_west_latest_selects_new_patch_offline(self):
+        result = self.init("latest", "--backend", "west")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        generated = (self.root / "latest/flake.nix").read_text()
+        self.assertIn('ncsVersion = "v3.4.3";', generated)
+        self.assertFalse((self.root / "queries.log").exists())
 
     def test_unavailable_nordic_host_never_acquires_or_creates(self):
         if os.environ["PLATFORM_HOST"] != "aarch64-linux":

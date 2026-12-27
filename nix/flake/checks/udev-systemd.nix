@@ -1,4 +1,4 @@
-# Test-image-only compatibility fix for pinned systemd 261.1. The loader stores
+# Test-image-only compatibility fix for pinned systemd 262.2. The loader stores
 # original rule paths while reload detection enumerates resolved parent paths;
 # NixOS's symlinked rules tree otherwise forces reloads on unchanged files.
 # Keep the package version, existing patches, rule parsing, and consumer tools.

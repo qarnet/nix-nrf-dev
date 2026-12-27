@@ -85,7 +85,8 @@ assert versionsCommand
 assert bootstrapCommand
 != null
 || nrfutilPackage != null
-|| throw "nix-nrf: bootstrapCommand or nrfutilPackage is required (west backend must pass its exact bootstrap command; the default needs the packaged nrfutil)"; let
+|| throw "nix-nrf: bootstrapCommand or nrfutilPackage is required (west backend must pass its exact bootstrap command; the default needs the packaged nrfutil)";
+let
   # Canonical nix-nrf-dev project version (nix/release.nix reads release.json).
   # The nix-nrf-dev/nix-nrf product/package version is INDEPENDENT from NCS
   # versions: `ncsVersion` (e.g. "v3.3.0") stays an upstream SDK selection and
