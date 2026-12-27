@@ -77,7 +77,6 @@ python3 scripts/release.py check       # release manifest/changelog consistency
 python3 tests/unit/test_release.py     # release contract regression suite
 nix build -L .#checks.x86_64-linux.release-consistency  # sandboxed release gate (same as `nix flake check`)
 nix build -L .#checks.x86_64-linux.init-project-tests  # raw + packaged initializer gate
-nix eval --raw .#devShells.x86_64-linux.product.drvPath >/dev/null  # materialize nested contributor sources on cold stores
 nix flake check --all-systems --no-build -L  # evaluate all checks without building (fast pass)
 nix flake check -L                      # build and run all checks (incl. doctor-tests
                                         # and the udev-rules byte-for-byte check)
@@ -103,9 +102,8 @@ wiring checks. They do not build `packages.*`. CI builds packages separately.
 Run `nix build` after changing package derivation.
 
 Examples above use `x86_64-linux`; substitute `aarch64-linux` for native ARM64
-checks. Both systems need writable product-shell evaluation before a cold-store
-all-systems no-build pass. CI separates source-only checks from native checks
-and dynamically enumerates packages:
+checks. CI evaluates both hosts, runs source-only checks once, then runs the
+remaining checks and builds all packages on each native host:
 
 ```bash
 python3 -B scripts/ci.py shared

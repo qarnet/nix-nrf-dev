@@ -1,12 +1,8 @@
-# Contributor shells compose the public mkNrfShell factory without adding
-# Backlog.md or hardware-harness dependencies to consumer shells. SDK-free
-# product and hardware-tests shells keep planning and capture separate from
-# SDK bootstrap.
+# Keep contributor hooks and hardware harness dependencies out of consumer shells.
 {
   pkgs,
   mkNrfShell,
   pre-commit,
-  backlog,
   nix-nrf,
 }: let
   platform = (import ../platforms.nix).${pkgs.stdenv.hostPlatform.system};
@@ -31,17 +27,8 @@ in {
     backend = platform.defaultBackend;
     ncsVersion = "v3.4.1";
     name = "nix-nrf-dev";
-    packages = pre-commit.enabledPackages ++ [backlog];
+    packages = pre-commit.enabledPackages;
     extraShellHook = pre-commit.shellHook;
-  };
-
-  # Product work needs neither the Nordic SDK nor probe tooling.
-  product = pkgs.mkShell {
-    name = "nix-nrf-dev-product";
-    packages = [
-      backlog
-      pkgs.git
-    ];
   };
 
   # Harness dependencies only; entering this shell never bootstraps an SDK.

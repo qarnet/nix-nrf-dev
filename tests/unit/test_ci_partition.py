@@ -55,14 +55,14 @@ class PartitionTests(unittest.TestCase):
             "pre-commit",
             "release-consistency",
             "new-check",
-            "backlog",
+            "session-tests",
         }
         shared = set(ci.select_checks(names, "shared"))
         native = set(ci.select_checks(names, "native"))
         self.assertEqual(shared | native, names)
         self.assertFalse(shared & native)
         self.assertIn("new-check", native)
-        self.assertIn("backlog", native)
+        self.assertIn("session-tests", native)
 
     def test_missing_shared_contract_is_not_waived(self):
         with self.assertRaisesRegex(ValueError, "release-consistency"):
