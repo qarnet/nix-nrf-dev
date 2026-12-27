@@ -134,12 +134,6 @@ may be corrected from repository evidence, with the reason recorded.
 
 ## Contributor tooling
 
-The legacy CLI is a contributor dependency, not a consumer `mkNrfShell`
-package. Keep its upstream Nixpkgs pin: substituting a newer consumer
-Nixpkgs can break the installation check.
-
-The SDK-free `backlog` check still exercises the historical CLI and
-configuration with disposable data. Before a cold `nix flake check --no-build`,
-run `nix eval --raw .#devShells.x86_64-linux.product.drvPath >/dev/null` to
-materialize bun2nix's nested source paths. This check is not a work package
-sync and needs no OpenProject credentials.
+Planning does not require the Nordic SDK or a Nix shell. The
+[repository checks](../../CONTRIBUTING.md#before-committing) run without
+OpenProject credentials and do not validate or update work packages.

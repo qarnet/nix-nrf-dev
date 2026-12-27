@@ -64,8 +64,6 @@ def main():
         )
         if hosts != ["aarch64-linux", "x86_64-linux"]:
             parser.error("published hosts do not match supported systems")
-        for host in hosts:
-            capture("nix", "eval", "--raw", f".#devShells.{host}.product.drvPath")
         run("nix", "flake", "check", "--all-systems", "--no-build", "-L")
     names = json.loads(
         capture(

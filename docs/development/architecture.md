@@ -26,12 +26,11 @@ The public factory keeps its nrfutil default; ARM64 rejects that backend rather
 than silently selecting west. Per-host sdk-manager assets remain pinned even
 where Nordic-managed firmware workflows are unavailable.
 
-`nix/flake/dev-shells.nix` creates repository default and clean-environment
-shells, plus SDK-free product and hardware-tests shells. Backlog.md and the
-hardware harness's Python ELF parser are contributor-only and do not enter
-consumer `mkNrfShell` packages. `nix/flake/checks/default.nix` combines domain
-check modules. Duplicate
-check keys fail during Nix attrset construction.
+`nix/flake/dev-shells.nix` creates the `default` and `clean-env-test` shells
+and the SDK-free `hardware-tests` shell. The default shell's pre-commit hooks
+and the hardware harness's Python ELF parser stay out of consumer `mkNrfShell`
+packages. `nix/flake/checks/default.nix` combines domain check modules.
+Duplicate check keys fail during Nix attrset construction.
 
 ## Backend boundaries
 
@@ -112,9 +111,6 @@ body. CI invokes `.github/workflows/release.yml` only after trusted push to
 - `nix/flake/checks/` contains deterministic evaluation, packaging, shell,
   metadata, and NixOS module checks.
 - `tests/unit/` contains fake-boundary subprocess tests.
-- `tests/product/test_backlog.py` exercises the pinned Backlog.md CLI against
-  the legacy configuration in a disposable Git repository. This compatibility
-  check does not connect to OpenProject or validate current work packages.
 - `tests/fixtures/` contains fake sdk-manager and west-workspace helpers.
 - `tests/unit/test_source_workspace.py` exercises public shell hooks, real west,
   and CMake package discovery with synthetic source packages. The opt-in
